@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercury Subspace - Emoji Shooter</title>
+    <script src="https://q5js.org/q5.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #0a0514;
+            font-family: 'Courier New', monospace;
+        }
+        
+        canvas {
+            display: block;
+            cursor: crosshair;
+        }
+        
+        .controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            font-size: 12px;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .controls.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls" id="controls">
+        <div><strong>Mercury Subspace</strong></div>
+        <div>Move: Mouse</div>
+        <div>Fire: Hold Mouse</div>
+        <div>Ships: Z/X</div>
+        <div>Pause: P</div>
+        <div>Fullscreen: F</div>
+        <div>Restart: R</div>
+    </div>
+    
+    <script src="mercury_subspace.js"></script>
+    
+    <script>
+        // Hide controls after 10 seconds
+        setTimeout(() => {
+            document.getElementById('controls').classList.add('hidden');
+        }, 10000);
+        
+        // Show controls on any key press
+        document.addEventListener('keydown', () => {
+            const controls = document.getElementById('controls');
+            controls.classList.remove('hidden');
+            setTimeout(() => {
+                controls.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
